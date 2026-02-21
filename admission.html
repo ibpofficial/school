@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Public School</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f0f6ff;
+            --text-color: #333;
+            --primary-color: #1845ad;
+            --secondary-color: #ff512f;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --nav-border: rgba(255, 255, 255, 0.2);
+            --card-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0a0a1a;
+            --text-color: #fff;
+            --nav-bg: rgba(10, 10, 26, 0.9);
+            --nav-border: rgba(255, 255, 255, 0.1);
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            transition: background 0.3s, color 0.1s;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+        }
+
+        .floating-shapes div {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 15px;
+            border: 1px solid var(--nav-border);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            position: relative;
+            margin-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            animation: slideIn 1s ease-out;
+        }
+
+        .hero p {
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            animation: slideIn 1s 0.2s ease-out backwards;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, var(--primary-color), #23a2f6);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: slideIn 1s 0.4s ease-out backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 5rem 5%;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .footer {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 5rem 5% 2rem;
+        position: relative;
+        overflow: hidden;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        margin-top: 5rem;
+    }
+
+    .footer-content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.6s ease;
+    }
+
+    .footer.animated .footer-content {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .footer-section {
+        position: relative;
+        padding: 1rem;
+    }
+
+    .footer-section h3 {
+        color: var(--primary-color);
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        position: relative;
+        padding-left: 1rem;
+    }
+
+    .footer-section h3::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 70%;
+        width: 3px;
+        background: var(--secondary-color);
+    }
+
+    .footer-links {
+        list-style: none;
+    }
+
+    .footer-links li {
+        margin-bottom: 1rem;
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    .footer.animated .footer-links li {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .footer-links a {
+        text-decoration: none;
+        color: var(--text-color);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .footer-links a:hover {
+        color: var(--secondary-color);
+        transform: translateX(10px);
+    }
+
+    .social-links {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .social-links a {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+        background: var(--primary-color);
+        transform: translateY(-5px);
+    }
+
+    .newsletter-form {
+        margin-top: 1.5rem;
+        position: relative;
+    }
+
+    .newsletter-input {
+        width: 100%;
+        padding: 0.8rem;
+        border-radius: 30px;
+        border: none;
+        background: rgba(255,255,255,0.1);
+        color: var(--text-color);
+        padding-right: 120px;
+    }
+
+    .newsletter-button {
+        position: absolute;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: linear-gradient(45deg, var(--primary-color), #23a2f6);
+        color: white;
+        border: none;
+        padding: 0.5rem 1.5rem;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .newsletter-button:hover {
+        transform: translateY(-50%) scale(1.05);
+    }
+
+    .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        text-align: center;
+        opacity: 0;
+        transition: all 0.6s ease;
+    }
+
+    .footer.animated .footer-bottom {
+        opacity: 1;
+    }
+
+    @media (max-width: 1024px) {
+        .footer-content {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .footer-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+        }
+    }
+    .admission-section {
+        padding: 8rem 5%;
+        position: relative;
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .admission-floating-btn {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: linear-gradient(45deg, var(--primary-color), #23a2f6);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 30px;
+        text-decoration: none;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transform: translateY(-100px);
+        animation: floatBtn 1s 2s forwards;
+    }
+
+    @keyframes floatBtn {
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    .admission-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .admission-content {
+        opacity: 0;
+        transform: translateX(-50px);
+        transition: all 0.8s ease;
+    }
+
+    .admission-media {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+        opacity: 0;
+        transform: translateX(50px);
+        transition: all 0.8s ease;
+    }
+
+    .admission-section.animated .admission-content,
+    .admission-section.animated .admission-media {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .admission-heading {
+        font-size: 2.8rem;
+        color: var(--primary-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .admission-text {
+        color: var(--text-color);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+    }
+
+    .admission-list {
+        list-style: none;
+        margin-bottom: 2rem;
+    }
+
+    .admission-list li {
+        margin-bottom: 1rem;
+        padding-left: 2rem;
+        position: relative;
+    }
+
+    .admission-list li::before {
+        content: '✓';
+        color: var(--secondary-color);
+        position: absolute;
+        left: 0;
+    }
+
+    .admission-image {
+        border-radius: 15px;
+        overflow: hidden;
+        position: relative;
+        transform: scale(0.95);
+        transition: all 0.5s ease;
+    }
+
+    .admission-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .admission-image:hover {
+        transform: scale(1);
+    }
+
+    .admission-image:hover img {
+        transform: scale(1.1);
+    }
+
+    .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, rgba(24,69,173,0.3), rgba(255,81,47,0.3));
+    }
+
+    @media (max-width: 1024px) {
+        .admission-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .admission-media {
+            grid-template-columns: 1fr;
+            height: 500px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .admission-heading {
+            font-size: 2rem;
+        }
+        
+        .admission-floating-btn {
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+        }
+    }
+     /* Specialties Section Styles */
+     .specialties-section {
+            padding: 5%;
+            background: rgba(82, 127, 218, 0);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .specialty-card {
+            background: rgba(99, 99, 224, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 4px solid #0cd8c7;
+            transition: transform 0.3s ease;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-10px);
+            background: rgba(27, 216, 216, 0.1);
+        }
+
+        .specialty-icon {
+            font-size: 2.5rem;
+            color: #e01b1b;
+            margin-bottom: 1rem;
+        }
+
+        
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div style="background: #1845ad; width: 400px; height: 400px; left: -100px; top: 200px;"></div>
+        <div style="background: #ff512f; width: 300px; height: 300px; right: -50px; top: 500px;"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">MPS</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="admission.html">Admissions</a>
+            <a href="academics.html">Academics</a>
+            <a href="alumni.html">Alumni</a>
+            <a href="contact.html">Contact</a>
+            <a href="gallary.html">Gallary</a>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+    
+
+
+   
+
+    
+    </section>
+    <!-- Add HTML -->
+<a href="fees.html" class="admission-floating-btn">
+    <i class="fas fa-edit"></i> Fee Structure 
+</a>
+
+<section class="admission-section" id="admission">
+    <div class="admission-container">
+        <div class="admission-content">
+            <h2 class="admission-heading">Admissions Open 2024-25</h2>
+            <p class="admission-text">
+                Join our vibrant learning community that nurtures curiosity, creativity, and character. 
+                Our admissions process is designed to help us get to know your child and ensure our 
+                school is the right fit for their educational journey.
+            </p>
+            
+            <ul class="admission-list">
+                <li>Personalized admission counseling</li>
+                <li>Transparent fee structure</li>
+                <li>Scholarship opportunities</li>
+                <li>Age-appropriate assessment</li>
+                <li>Flexible payment options</li>
+            </ul>
+
+            <button class="cta-button" onclick="window.location.href='admissionprocess.html'">
+                View Admission Process
+            </button>
+        </div>
+
+        <div class="admission-media">
+            <div class="admission-image">
+                <div class="image-overlay"></div>
+                <img src="thumbnail.png" alt="Students in classroom">
+            </div>
+            <div class="admission-image">
+                <div class="image-overlay"></div>
+                <img src="thumbnail.png" alt="School playground">
+            </div>
+            <div class="admission-image">
+                <div class="image-overlay"></div>
+                <img src="thumbnail.png" alt="Science lab">
+            </div>
+            <div class="admission-image">
+                <div class="image-overlay"></div>
+                <img src="thumbnail.png" alt="Art class">
+            </div>
+        </div>
+    </div>
+    
+</section>
+<section class="specialties-section">
+    <h2>Our Specialties</h2>
+    <div class="specialties-grid">
+        <div class="specialty-card">
+            <i class="fas fa-microscope specialty-icon"></i>
+            <h3>Advanced Science Labs</h3>
+            <p>State-of-the-art laboratories for physics, chemistry, and biology</p>
+        </div>
+        <div class="specialty-card">
+            <i class="fas fa-robot specialty-icon"></i>
+            <h3>Robotics Program</h3>
+            <p>National award-winning robotics and AI curriculum</p>
+        </div>
+        <div class="specialty-card">
+            <i class="fas fa-paint-brush specialty-icon"></i>
+            <h3>Creative Arts</h3>
+            <p>Comprehensive fine arts and performing arts programs</p>
+        </div>
+    </div>
+</section>
+
+    
+    
+<footer class="footer" id="footer">
+    <div class="footer-content">
+        <!-- About Section -->
+        <div class="footer-section">
+            <h3>About MPS</h3>
+            <p style="color: var(--text-color); line-height: 1.6;">
+                Maheshwari Public School - Shaping futures through quality education since 2011. 
+                Affiliated with CBSE, committed to holistic development.
+            </p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/mps.pratapnagar.7?mibextid=ZbWKwL" target="_blank">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" target="_blank">
+                    <i class="fab fa-twitter"></i>
+                </a>
+                <a href="https://www.instagram.com/mpspnrays/?igsh=MXZwMGxuOTE3N2s3bw%3D%3D#" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/channel/UCU7te7VzVWe115gF8GeYTrg" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+                <a href="admission.html">>admission</a>
+                    <a href="acadmiccalander.html">>Academic calander</a>
+                    <a href="gallary.html">>school galary</a>
+                
+            </ul>
+        </div>
+        <!-- Contact Info -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+                <li>
+                    <a href="#">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Maheshwari Public School<br>
+                        pratap nagar jaipur<br>
+                        India
+                    </a>
+                </li>
+                <li><a href="+91 9116929333"><i class="fas fa-phone"></i> +91 9116929333 </a></li>
+                <li><a href="mailto:info@mps.com"><i class="fas fa-envelope"></i> mpspnjpr@mpspnjpr.com</a></li>
+            </ul>
+        </div>
+            <!-- Newsletter -->
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p style="color: var(--text-color); margin-bottom: 1rem;">
+                    Subscribe to our newsletter for latest updates
+                </p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            <p style="color: var(--text-color);">
+                © 2024 Modern Public School. All rights reserved. 
+                <span style="display: block; margin-top: 0.5rem;">
+                    Designed with <i class="fas fa-heart" style="color: #ff512f;"></i> by Education Team
+                </span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        let isDark = false;
+
+        // Check for saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            body.setAttribute('data-theme', 'dark');
+            isDark = true;
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            isDark = !isDark;
+            if (isDark) {
+                body.setAttribute('data-theme', 'dark');
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.removeAttribute('data-theme');
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+    <script>
+        // Footer animation
+        const footerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    // Animate list items with delay
+                    document.querySelectorAll('.footer-links li').forEach((li, index) => {
+                        setTimeout(() => {
+                            li.style.opacity = '1';
+                            li.style.transform = 'translateX(0)';
+                        }, index * 100);
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+    
+        footerObserver.observe(document.querySelector('#footer'));
+    
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input').value;
+            // Add your newsletter logic here
+            alert('Thank you for subscribing!');
+            this.reset();
+        });
+    </script>
+    <script>
+        // Admission section animation
+        const admissionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, { threshold: 0.1 });
+    
+        admissionObserver.observe(document.querySelector('#admission'));
+    </script>
+     <script>
+        // Growth Chart Implementation
+        const data = [
+            { year: 2018, students: 1200, percentage: 82 },
+            { year: 2019, students: 1350, percentage: 85 },
+            { year: 2020, students: 1500, percentage: 88 },
+            { year: 2021, students: 1650, percentage: 91 },
+            { year: 2022, students: 1800, percentage: 94 }
+        ];
+
+        const margin = { top: 20, right: 30, bottom: 40, left: 40 };
+        const width = 800 - margin.left - margin.right;
+        const height = 400 - margin.top - margin.bottom;
+
+        const svg = d3.select("#chart")
+            .append("svg")
+            .attr("width", width + margin.left + margin.right)
+            .attr("height", height + margin.top + margin.bottom)
+            .append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        const x = d3.scaleLinear()
+            .domain(d3.extent(data, d => d.year))
+            .range([0, width]);
+
+        const y = d3.scaleLinear()
+            .domain([0, d3.max(data, d => d.students)])
+            .range([height, 0]);
+
+        // Draw students line
+        svg.append("path")
+            .datum(data)
+            .attr("class", "chart-line")
+            .attr("d", d3.line()
+                .x(d => x(d.year))
+                .y(d => y(d.students))
+            )
+            .style("stroke", "#6a11cb");
+
+        // Add axes
+        svg.append("g")
+            .attr("transform", `translate(0,${height})`)
+            .call(d3.axisBottom(x).tickFormat(d3.format("d")));
+
+        svg.append("g")
+            .call(d3.axisLeft(y));
+
+        // Add data points
+        svg.selectAll("circle")
+            .data(data)
+            .enter()
+            .append("circle")
+            .attr("cx", d => x(d.year))
+            .attr("cy", d => y(d.students))
+            .attr("r", 5)
+            .style("fill", "#2575fc");
+    </script>
+</body>
+</html>
